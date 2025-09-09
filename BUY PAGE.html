@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUNGY-STORE</title>
+
+      <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://wallpaperaccess.com/full/2593109.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .overlay {
+      background: rgba(0,0,0,0.8);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .checkout-box {
+      background: linear-gradient(145deg, #111, #1a1a1a);
+      border: 2px solid #00ffea;
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 0 25px #00ffea;
+      text-align: center;
+    }
+    .checkout-box h2 {
+      margin-bottom: 20px;
+      color: #00ffea;
+    }
+    label {
+      display: block;
+      text-align: right;
+      margin-top: 15px;
+      color: #fff;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: none;
+      background: #222;
+      color: #fff;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #00ffea;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00ccff;
+      box-shadow: 0 0 25px #00ccff;
+    }
+  </style>
+
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- Enhanced Background Elements -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    
+    <div class="particles" id="particlesContainer"></div>
+    
+    <div class="data-streams" id="dataStreams"></div>
+    
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/index.html" class="logo">PUNGY-STORE</a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Features</a></li>
+                <li><a href="/index.html">Pricing</a></li>
+                <li><a href="/index.html">Stats</a></li>
+                <li><a href="/index.html">Contact</a></li>
+            </ul>
+            <div class="nav-bottom">
+                <a href="#" class="cyber-button">ACCOUNTS (Coming Soon)</a>
+            </div>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="/index.html" class="mobile-menu-logo">PUNGY-STORE</a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <div class="mobile-menu-cta">
+            <a href="/index.html" class="cyber-button">ACCOUNTS (Coming Soon)</a>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li><a href="/index.html">Features</a></li>
+                <li><a href="/index.html">Pricing</a></li>
+                <li><a href="/index.html">Stats</a></li>
+                <li><a href="/index.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+
+
+  <div class="overlay">
+    <div class="checkout-box">
+      <h2>إتمام الطلب</h2>
+      <p>المنتج: <span id="productName"></span></p>
+      <p>السعر: <span id="productPrice"></span> جنيه</p>
+      <!-- رقم الدفع -->
+<div class="payment-info">
+  <p>قم بتحويل المبلغ المطلوب على رقم</p>
+  <h3>+20 109 343 0505</h3>
+</div>
+
+
+      <form id="orderForm">
+        <label>الاسم:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label>رقم التليفون (المحول منه):</label>
+        <input type="text" id="phone" name="phone" required />
+
+        <label>ID داخل اللعبة:</label>
+        <input type="text" id="gameId" name="gameId" required />
+
+<!-- Checkbox -->
+<div class="confirm-box" style="display: flex; align-items: center; margin: 10px 0;">
+  <input type="checkbox" id="confirmPayment" required style="margin-right: 6px;">
+  <label for="confirmPayment" style="white-space: nowrap;">أؤكد أنني حولت المبلغ إلى الرقم الموضح</label>
+</div>
+
+<input type="hidden" id="product" name="product">
+<input type="hidden" id="price" name="price">
+
+
+        <button type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+
+
+<!-- EmailJS + التحويل -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("ubYkEqGRTvo-DtgKa"); // حط الـ Public Key من EmailJS
+  })();
+
+  document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // منع الريلود
+
+    const confirm = document.getElementById("confirmPayment").checked;
+    if (!confirm) {
+      alert("يجب تأكيد التحويل قبل إرسال الطلب ✅");
+      return;
+    }
+
+    emailjs.sendForm("service_s1gbn8n", "template_zcrlh0x", this)
+      .then(function() {
+        alert("✅ تم إرسال الطلب بنجاح!");
+        window.location.href = "/index.html"; // غير المسار لو صفحتك الرئيسية مختلفة
+      }, function(error) {
+        alert("❌ حصل خطأ أثناء الإرسال، حاول تاني.");
+        console.log(error);
+      });
+  });
+</script>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get("product");
+  const price = params.get("price");
+
+  // عرض المنتج والسعر للعميل
+  document.getElementById("productName").textContent = product;
+  document.getElementById("productPrice").textContent = price + " L.E";
+
+  // تخزينهم في الفورم علشان EmailJS يبعتهالك
+  document.getElementById("product").value = product;
+  document.getElementById("price").value = price;
+</script>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/Privacy Policy.html">Privacy Policy</a>
+                <span class="footer-separator">•</span>
+                <a href="/Terms & Conditions.html">Terms of Service</a>
+                <span class="footer-separator">•</span>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pungy Store. All realities reserved.</p>
+                <p class="footer-credit">designed For your Eyes by <a href="#" target="_blank" rel="noopener nofollow">Ahmed Elhadi.</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+    
+    <script src="templatemo-nexus-scripts.js"></script>
+</body>
+</html>
